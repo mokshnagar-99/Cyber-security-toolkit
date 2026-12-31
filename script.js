@@ -584,7 +584,6 @@ Content-Length: 1234
         },
         protocol: [
             { step: 'Visit Website', detail: 'Go to https://www.exploit-db.com/ to browse exploits.' },
-            { step: **,
             { step: 'Search Exploits', detail: 'Use search bar to find exploits by software, version, or CVE.' },
             { step: 'Review Details', detail: 'Read exploit description, affected versions, and proof of concept.' },
             { step: 'Download Code', detail: 'Download the exploit code or use searchsploit locally.' },
@@ -667,8 +666,6 @@ config.php`,
             { step: 'Install Sleuth Kit', detail: 'Install via package manager or from source.' },
             { step: 'Identify Disk Image', detail: 'Locate the disk image or device to analyze.' },
             { step: 'Identify File System', detail: 'Use fsstat to identify the file system type.' },
-            { step: **,
-            { step: **,
             { step: 'List Files', detail: 'Use fls to list files and directories.' },
             { step: 'Recover Files', detail: 'Use icat or icat to recover deleted files.' },
             { step: 'Create Timeline', detail: 'Use mactime to create a file system timeline.' }
@@ -766,8 +763,6 @@ Suspicious Files:
             { step: 'Install Volatility', detail: 'Install via pip or clone from GitHub.' },
             { step: 'Obtain Memory Image', detail: 'Get a memory dump (.raw, .vmem, .dmp, etc.) from the target.' },
             { step: 'Identify Profile', detail: 'Use imageinfo to determine the correct profile.' },
-            { step: **,
-            { step: **,
             { step: 'Run Plugins', detail: 'Execute relevant plugins (pslist, netscan, malfind, etc.).' },
             { step: 'Analyze Output', detail: 'Review plugin output for malicious activity.' },
             { step: 'Document Findings', detail: 'Record all suspicious processes and artifacts.' }
@@ -857,8 +852,7 @@ This program must be run under Win32`,
             { step: 'Install Wireshark', detail: 'Install Wireshark with capture permissions.' },
             { step: 'Select Interface', detail: 'Choose the network interface to capture from.' },
             { step: 'Start Capture', detail: 'Click the start capture button to begin recording traffic.' },
-            { step: 'Apply Filters', detail: 'Use display filters to narrow down traffic (e.g., http, dns).**,
-            { step: 'Analyze Packets', detail: 'Inspect individual packets and follow TCP streams.' },
+{ step: 'Apply Filters', detail: 'Use display filters to narrow down traffic.' },
             { step: 'Export Results', detail: 'Save captures or export specific packets for analysis.' }
         ],
         commands: [
