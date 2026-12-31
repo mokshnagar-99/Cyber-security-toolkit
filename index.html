@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Monospace&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="terminal">
+        <div class="header">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-green"></span>
+            <span class="dot dot-yellow"></span>
+            <h1>CYBER TOOLS</h1>
+        </div>
+        <div class="container">
+            <div class="sidebar">
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Dashboard</a></li>
+                        <li><a href="#recon">Reconnaissance</a></li>
+                        <li><a href="#scanning">Scanning</a></li>
+                        <li><a href="#exploitation">Exploitation</a></li>
+                        <li><a href="#forensics">Forensics</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <main class="main-content">
+                <section id="dashboard" class="panel active">
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-number" id="toolCount">0</span>
+                            <span class="stat-label">Tools</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="categoryCount">0</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                    </div>
+                    <div class="tools-grid" id="toolsGrid">
+                        <!-- Tools will be rendered here -->
+                    </div>
+                </section>
+                <section id="recon" class="panel">
+                    <h2>Reconnaissance Tools</h2>
+                    <div class="tools-grid" id="reconTools">
+                    </div>
+                </section>
+                <section id="scanning" class="panel">
+                    <h2>Scanning Tools</h2>
+                    <div class="tools-grid" id="scanningTools">
+                    </div>
+                </section>
+                <section id="exploitation" class="panel">
+                    <h2>Exploitation Tools</h2>
+                    <div class="tools-grid" id="exploitationTools">
+                    </div>
+                </section>
+                <section id="forensics" class="panel">
+                    <h2>Forensics Tools</h2>
+                    <div class="tools-grid" id="forensicsTools">
+                    </div>
+                </section>
+            </main>
+        </div>
+        <footer>
+            <p>Cyber Security Tools Repository</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
