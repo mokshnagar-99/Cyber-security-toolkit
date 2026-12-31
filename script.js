@@ -888,23 +888,27 @@ Accept: */*\r\n\r\n`,
 // ============================================
 
 const fallbackNews = [
-    { title: 'New zero-day vulnerabilities discovered in widely-used software', source: 'Cyber News', ups: 1500, comments: 89 },
-    { title: 'Major data breach affects millions of user records globally', source: 'Security Alert', ups: 2300, comments: 156 },
-    { title: 'Latest ransomware techniques targeting enterprise networks', source: 'Threat Intel', ups: 1800, comments: 203 },
-    { title: 'Security researchers unveil new mitigation strategies', source: 'Research Lab', ups: 950, comments: 67 },
-    { title: 'Government issues emergency security advisory', source: 'Gov Advisory', ups: 2100, comments: 144 },
-    { title: 'Popular password manager confirms security incident', source: 'Vendor Notice', ups: 1650, comments: 112 }
+    { title: 'New zero-day vulnerabilities discovered in widely-used software', source: 'Cyber News', ups: 1500, comments: 89, url: 'https://thehackernews.com/' },
+    { title: 'Major data breach affects millions of user records globally', source: 'Security Alert', ups: 2300, comments: 156, url: 'https://www.bleepingcomputer.com/' },
+    { title: 'Latest ransomware techniques targeting enterprise networks', source: 'Threat Intel', ups: 1800, comments: 203, url: 'https://krebsonsecurity.com/' },
+    { title: 'Security researchers unveil new mitigation strategies', source: 'Research Lab', ups: 950, comments: 67, url: 'https://www.csoonline.com/' },
+    { title: 'Government issues emergency security advisory', source: 'Gov Advisory', ups: 2100, comments: 144, url: 'https://www.cisa.gov/news-events/cybersecurity-advisories' },
+    { title: 'Popular password manager confirms security incident', source: 'Vendor Notice', ups: 1650, comments: 112, url: 'https://arstechnica.com/security/' }
 ];
+
+let newsPosts = [];
+let newsIndex = 0;
+let newsAutoRefresh = null;
 
 async function fetchCyberNews() {
     try {
         const newsContainer = document.getElementById('cyberNews');
         const newsTime = document.getElementById('newsTime');
+        const newsCounter = document.getElementById('newsCounter');
         if (!newsContainer) return;
 
         let allPosts = [];
 
-        // Try Reddit sources
         const subreddits = ['cybersecurity', 'netsec'];
         for (const sub of subreddits) {
             try {
@@ -915,13 +919,14 @@ async function fetchCyberNews() {
                 if (response.ok) {
                     const data = await response.json();
                     const posts = data.data.children
-                        .filter(function(child) { return !child.data.stickied; })
+                        .filter(function(child) { return !child.data.stickied && child.data.url; })
                         .map(function(child) {
                             return {
                                 title: child.data.title,
                                 ups: child.data.ups,
                                 comments: child.data.num_comments,
-                                subreddit: 'r/' + child.data.subreddit
+                                subreddit: 'r/' + child.data.subreddit,
+                                url: child.data.url
                             };
                         });
                     allPosts = allPosts.concat(posts);
@@ -931,7 +936,6 @@ async function fetchCyberNews() {
             }
         }
 
-        // Try Hacker News
         try {
             const hnResponse = await fetch('https://hacker-news.firebaseio.com/v0/newstories.json?print=pretty', {
                 mode: 'cors'
@@ -950,7 +954,8 @@ async function fetchCyberNews() {
                                     title: item.title,
                                     ups: item.score || 0,
                                     comments: item.descendants || 0,
-                                    subreddit: 'Hacker News'
+                                    subreddit: 'Hacker News',
+                                    url: item.url || ('https://news.ycombinator.com/item?id=' + item.id)
                                 });
                             }
                         }
@@ -961,7 +966,6 @@ async function fetchCyberNews() {
             console.error('HN fetch error:', err);
         }
 
-        // Use fallback if no live data
         if (allPosts.length === 0) {
             allPosts = fallbackNews;
             newsContainer.style.borderLeft = '4px solid #ff5f5f';
@@ -970,22 +974,18 @@ async function fetchCyberNews() {
         }
 
         allPosts.sort(function(a, b) { return b.ups - a.ups; });
-        const topPosts = allPosts.slice(0, 6);
+        newsPosts = allPosts.slice(0, 5);
+        newsIndex = 0;
 
-        renderNewsCarousel(newsContainer, topPosts);
+        renderNewsSlide(newsContainer, newsPosts, 0, 'next');
         updateNewsTime(newsTime);
+        updateNewsCounter(newsCounter, newsIndex, newsPosts.length);
 
-        setInterval(function() {
-            const currentIndex = (parseInt(newsContainer.dataset.currentIndex || '0') + 1) % Math.max(topPosts.length, 1);
-            newsContainer.dataset.currentIndex = currentIndex;
-            renderNewsCard(newsContainer, currentIndex);
-            updateNewsTime(newsTime);
-        }, 8000);
-
-        if (topPosts.length > 0) {
-            renderNewsCard(newsContainer, 0);
-            newsContainer.dataset.currentIndex = '0';
-        }
+        if (newsAutoRefresh) clearInterval(newsAutoRefresh);
+        newsAutoRefresh = setInterval(function() {
+            fetchCyberNews();
+            addTerminalLine('News feed auto-refreshed (10 min interval)', 'output');
+        }, 600000);
     } catch (err) {
         console.error('News fetch failed:', err);
         showFallbackNews();
@@ -995,51 +995,69 @@ async function fetchCyberNews() {
 function showFallbackNews() {
     const newsContainer = document.getElementById('cyberNews');
     const newsTime = document.getElementById('newsTime');
+    const newsCounter = document.getElementById('newsCounter');
     if (!newsContainer) return;
 
     newsContainer.style.borderLeft = '4px solid #ff5f5f';
-    const topPosts = fallbackNews.slice(0, 6);
-    renderNewsCarousel(newsContainer, topPosts);
+    newsPosts = fallbackNews.slice(0, 5);
+    newsIndex = 0;
+
+    renderNewsSlide(newsContainer, newsPosts, 0, 'next');
     updateNewsTime(newsTime);
+    updateNewsCounter(newsCounter, newsIndex, newsPosts.length);
 
-    setInterval(function() {
-        const currentIndex = (parseInt(newsContainer.dataset.currentIndex || '0') + 1) % topPosts.length;
-        newsContainer.dataset.currentIndex = currentIndex;
-        renderNewsCard(newsContainer, currentIndex);
-        updateNewsTime(newsTime);
-    }, 8000);
+    if (newsAutoRefresh) clearInterval(newsAutoRefresh);
+    newsAutoRefresh = setInterval(function() {
+        fetchCyberNews();
+    }, 600000);
+}
 
-    if (topPosts.length > 0) {
-        renderNewsCard(newsContainer, 0);
-        newsContainer.dataset.currentIndex = '0';
+function renderNewsSlide(container, posts, index, direction) {
+    if (!posts.length) {
+        container.innerHTML = '<div class="news-item active"><div class="news-title">No news available</div></div>';
+        return;
     }
-}
 
-function renderNewsCarousel(container, posts) {
-    container.innerHTML = '';
-    posts.forEach(function(post, i) {
-        const card = document.createElement('div');
-        card.className = 'news-item ' + (i === 0 ? 'active' : 'inactive');
-        card.dataset.index = i;
-        card.innerHTML = '<div class="news-meta"><span class="news-source">' + post.subreddit + '</span><span class="news-score">' + post.ups + ' ▲ ' + post.comments + '💬</span></div><div class="news-title">' + post.title + '</div>';
-        container.appendChild(card);
-    });
-}
+    const post = posts[index];
+    const slide = document.createElement('div');
+    slide.className = 'news-item news-slide ' + (direction === 'next' ? 'slide-in-next' : 'slide-in-prev');
+    slide.innerHTML = '<div class="news-meta"><span class="news-source">' + post.subreddit + '</span><span class="news-score">' + post.ups + ' ▲ ' + post.comments + '💬</span></div><div class="news-title">' + post.title + '</div><div class="news-click-hint">Click to read full article →</div>';
 
-function renderNewsCard(container, postIndex) {
-    const items = container.querySelectorAll('.news-item');
-    items.forEach(function(item, i) {
-        if (parseInt(item.dataset.index) === postIndex) {
-            item.classList.remove('inactive');
-            item.classList.add('active');
-        } else {
-            item.classList.remove('active');
-            item.classList.add('inactive');
+    slide.addEventListener('click', function() {
+        if (post.url) {
+            window.open(post.url, '_blank', 'noopener');
+            addTerminalLine('Opened: ' + post.url, 'output');
         }
     });
+
+    container.innerHTML = '';
+    container.appendChild(slide);
+}
+
+function updateNewsCounter(element, current, total) {
+    if (element) element.textContent = (current + 1) + ' / ' + total;
+}
+
+function navigateNews(direction) {
+    if (!newsPosts.length) return;
+    const container = document.getElementById('cyberNews');
+    const newsTime = document.getElementById('newsTime');
+    const newsCounter = document.getElementById('newsCounter');
+    if (!container) return;
+
+    if (direction === 'next') {
+        newsIndex = (newsIndex + 1) % newsPosts.length;
+    } else {
+        newsIndex = (newsIndex - 1 + newsPosts.length) % newsPosts.length;
+    }
+
+    renderNewsSlide(container, newsPosts, newsIndex, direction);
+    updateNewsTime(newsTime);
+    updateNewsCounter(newsCounter, newsIndex, newsPosts.length);
 }
 
 function updateNewsTime(element) {
+    if (!element) return;
     const now = new Date();
     element.textContent = 'Live: ' + now.toLocaleTimeString();
 }
@@ -1522,10 +1540,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const refreshBtn = document.getElementById('refreshBtn');
         if (refreshBtn) refreshBtn.addEventListener('click', fetchCyberNews);
 
-        const refreshNewsBtn = document.getElementById('refreshNewsBtn');
-        if (refreshNewsBtn) refreshNewsBtn.addEventListener('click', function() {
-            fetchCyberNews();
-            addTerminalLine('News feed refreshed from live sources', 'output');
+        const newsPrevBtn = document.getElementById('newsPrev');
+        if (newsPrevBtn) newsPrevBtn.addEventListener('click', function() {
+            navigateNews('prev');
+        });
+
+        const newsNextBtn = document.getElementById('newsNext');
+        if (newsNextBtn) newsNextBtn.addEventListener('click', function() {
+            navigateNews('next');
         });
 
         document.querySelectorAll('.install-tab').forEach(function(tab) {

@@ -79,10 +79,14 @@
                         <div class="news-feed">
                             <div class="news-header">
                                 <h3>📡 Live Cyber Intelligence</h3>
-                                <button class="btn btn-sm" id="refreshNewsBtn">REFRESH</button>
+                                <div class="news-counter" id="newsCounter">1 / 5</div>
                             </div>
-                            <div id="cyberNews" class="news-ticker-container">Initializing news feed...</div>
-                            <div class="news-timestamp" id="newsTime"></div>
+                            <div class="news-ticker-container" id="cyberNews">Initializing news feed...</div>
+                            <div class="news-nav">
+                                <button class="news-nav-btn" id="newsPrev">◀ PREV</button>
+                                <div class="news-timestamp" id="newsTime"></div>
+                                <button class="news-nav-btn" id="newsNext">NEXT ▶</button>
+                            </div>
                         </div>
                     </div>
                 </section>
