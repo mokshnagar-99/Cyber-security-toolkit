@@ -988,7 +988,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelector('.nav-link.active').click();
 
-        fetchCyberNews();
+        fetchCyberNews().catch(err => console.error('News fetch failed (non-critical):', err));
         initMatrixRain();
         startUptime();
 
