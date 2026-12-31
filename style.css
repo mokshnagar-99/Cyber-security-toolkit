@@ -1062,3 +1062,69 @@ footer {
 .modal-container {
     cursor: default;
 }
+
+/* Website redirect pane */
+.website-redirect {
+    background: #050510;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.website-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.website-text {
+    margin-bottom: 20px;
+}
+
+.btn-web {
+    background: transparent;
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    padding: 10px 25px;
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+}
+
+.btn-web:hover {
+    background: #00ff88;
+    color: #0a0a0f;
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Tool card website indicator */
+.tool-card[data-website] {
+    position: relative;
+}
+
+.tool-card[data-website]::after {
+    content: '🌐';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 10px;
+    opacity: 0.5;
+}
+
+/* Web link tab styling */
+.install-tab.web-link {
+    color: #00ff88;
+    border-bottom-color: #00ff88;
+}
+
+.install-tab.web-link:hover {
+    background: rgba(0, 255, 136, 0.1);
+}
