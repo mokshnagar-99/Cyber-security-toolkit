@@ -170,6 +170,38 @@ section.active {
     border-radius: 2px;
 }
 
+.dashboard-features {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.feature-card {
+    background: #1a1a2a;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+}
+
+.feature-card:hover {
+    border-color: #00ff88;
+    transform: translateX(5px);
+}
+
+.feature-card .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.feature-card .icon.network { background: #5a0f8a; }
+.feature-card .icon.web { background: #0d9488; }
+.feature-card .icon.system { background: #7a2e9c; }
+
 .tools-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
