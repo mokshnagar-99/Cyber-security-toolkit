@@ -55,6 +55,59 @@ function updateStats() {
     document.getElementById('categoryCount').textContent = totalCategories;
 }
 
+function renderDashboard() {
+    const grid = document.getElementById('toolsGrid');
+    grid.innerHTML = '';
+    
+    const allTools = [];
+    Object.values(toolsData).forEach(arr => allTools.push(...arr));
+    
+    // Show first 6 tools as featured
+    const featured = allTools.slice(0, 6);
+    if (featured.length === 0) {
+        grid.innerHTML = '<div style="color:#666; padding:20px;">No tools available</div>';
+        return;
+    }
+    
+    featured.forEach(tool => {
+        const card = document.createElement('div');
+        card.className = 'tool-card';
+        card.innerHTML = `
+            <h3>${tool.name}</h3>
+            <p>${tool.description}</p>
+            <span class="category">${tool.category}</span>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// Cyber News Ticker
+function initCyberNews() {
+    const newsContainer = document.getElementById('cyberNews');
+    if (!newsContainer) return;
+    
+    const headlines = [
+        'New zero-day vulnerabilities discovered in widely-used software',
+        'Major data breach affects millions of user records',
+        'Latest ransomware techniques targeting enterprise networks',
+        'Security researchers unveil new mitigation strategies',
+        'Government issues emergency security advisory',
+        'Popular password manager confirms security incident',
+        'New phishing campaign targeting corporate executives',
+        'Open source security tool receives major update'
+    ];
+    
+    let index = 0;
+    setInterval(() => {
+        newsContainer.style.opacity = '0';
+        setTimeout(() => {
+            newsContainer.textContent = headlines[index];
+            newsContainer.style.opacity = '1';
+            index = (index + 1) % headlines.length;
+        }, 300);
+    }, 5000);
+}
+
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
     updateStats();
@@ -82,25 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Dashboard initial load
     document.querySelector('.sidebar nav ul li a.active').click();
+    
+    // Initialize cyber news ticker
+    initCyberNews();
 });
-
-function renderDashboard() {
-    const grid = document.getElementById('toolsGrid');
-    grid.innerHTML = '';
-    
-    const allTools = [];
-    Object.values(toolsData).forEach(arr => allTools.push(...arr));
-    
-    // Show first 6 tools as featured
-    const featured = allTools.slice(0, 6);
-    featured.forEach(tool => {
-        const card = document.createElement('div');
-        card.className = 'tool-card';
-        card.innerHTML = `
-            <h3>${tool.name}</h3>
-            <p>${tool.description}</p>
-            <span class="category">${tool.category}</span>
-        `;
-        grid.appendChild(card);
-    });
-}
