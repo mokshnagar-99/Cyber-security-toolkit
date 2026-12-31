@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cyber Security Tools</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Cyber Security Tools Repository</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Monospace&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="terminal">
@@ -15,22 +15,29 @@
             <span class="dot dot-red"></span>
             <span class="dot dot-green"></span>
             <span class="dot dot-yellow"></span>
-            <h1>CYBER TOOLS</h1>
+            <h1><span class="acronym">CYBER</span> TOOLS</h1>
         </div>
+        
         <div class="container">
             <div class="sidebar">
                 <nav>
                     <ul>
-                        <li><a href="#" class="active">Dashboard</a></li>
-                        <li><a href="#recon">Reconnaissance</a></li>
-                        <li><a href="#scanning">Scanning</a></li>
-                        <li><a href="#exploitation">Exploitation</a></li>
-                        <li><a href="#forensics">Forensics</a></li>
+                        <li><a href="#" class="active" data-section="dashboard">Dashboard</a></li>
+                        <li><a href="#recon" class="" data-section="recon">Reconnaissance</a></li>
+                        <li><a href="#scanning" class="" data-section="scanning">Scanning</a></li>
+                        <li><a href="#exploitation" class="" data-section="exploitation">Exploitation</a></li>
+                        <li><a href="#forensics" class="" data-section="forensics">Forensics</a></li>
                     </ul>
                 </nav>
             </div>
+            
             <main class="main-content">
                 <section id="dashboard" class="panel active">
+                    <div class="header-secondary">
+                        <h2>Dashboard</h2>
+                        <div class="status-indicator online"></div>
+                    </div>
+                    
                     <div class="stats">
                         <div class="stat">
                             <span class="stat-number" id="toolCount">0</span>
@@ -41,57 +48,79 @@
                             <span class="stat-label">Categories</span>
                         </div>
                     </div>
-                    <div id="cyberNews" style="margin-top: 20px; padding: 15px; background: #1a1a2a; border-radius: 6; border: 1px solid #333; font-size: 12px; color: #00ff88;">
-                        📰 Loading cyber security news...
-                    </div>
+                    
                     <div class="tools-grid" id="toolsGrid">
-                        <!-- Tools will be rendered here -->
+                        <!-- Tools rendered by JS -->
+                    </div>
+                    
+                    <div class="dashboard-features">
+                        <div class="feature-card">
+                            <div class="icon network"></div>
+                            <span>Network Tools</span>
+                            <div style="font-size: 12px; color: #666; margin-top: 5px;">5 active tools</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon web"></div>
+                            <span>Web Security</span>
+                            <div style="font-size: 12px; color: #666; margin-top: 5px;">3 active tools</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon system"></div>
+                            <span>System Analysis</span>
+                            <div style="font-size: 12px; color: #666; margin-top: 5px;">4 active tools</div>
+                        </div>
+                    </div>
+                    
+                    <div id="cyberNews" style="margin-top: 30px; padding: 20px; background: #1a1a2a; border-radius: 8px; border: 1px solid #333;">
+                        <div style="font-size: 13px; color: #00ff88; text-transform: uppercase; letter-spacing: 2px;">
+                            📰 <span id="newsHeadline">Loading cyber security news...</span>
+                        </div>
                     </div>
                 </section>
+                
                 <section id="recon" class="panel">
-                    <h2>Reconnaissance Tools</h2>
+                    <div class="panel-header">
+                        <h2>Reconnaissance Tools</h2>
+                        <span class="tag">5 tools</span>
+                    </div>
                     <div class="tools-grid" id="reconTools">
                     </div>
                 </section>
+                
                 <section id="scanning" class="panel">
-                    <h2>Scanning Tools</h2>
+                    <div class="panel-header">
+                        <h2>Scanning Tools</h2>
+                        <span class="tag">5 tools</span>
+                    </div>
                     <div class="tools-grid" id="scanningTools">
                     </div>
                 </section>
+                
                 <section id="exploitation" class="panel">
-                    <h2>Exploitation Tools</h2>
+                    <div class="panel-header">
+                        <h2>Exploitation Tools</h2>
+                        <span class="tag">5 tools</span>
+                    </div>
                     <div class="tools-grid" id="exploitationTools">
                     </div>
                 </section>
+                
                 <section id="forensics" class="panel">
-                    <h2>Forensics Tools</h2>
+                    <div class="panel-header">
+                        <h2>Forensics Tools</h2>
+                        <span class="tag">5 tools</span>
+                    </div>
                     <div class="tools-grid" id="forensicsTools">
                     </div>
                 </section>
             </main>
         </div>
-        <footer>
-            <p>Cyber Security Tools Repository</p>
-        </footer>
         
-        <div class="dashboard-features">
-            <div class="feature-card">
-                <div class="icon network"></div>
-                <span>Network Tools</span>
-                <div style="font-size: 12px; color: #666; margin-top: 5px;">5 active tools</div>
-            </div>
-            <div class="feature-card">
-                <div class="icon web"></div>
-                <span>Web Security</span>
-                <div style="font-size: 12px; color: #666; margin-top: 5px;">3 active tools</div>
-            </div>
-            <div class="feature-card">
-                <div class="icon system"></div>
-                <span>System Analysis</span>
-                <div style="font-size: 12px; color: #666; margin-top: 5px;">4 active tools</div>
-            </div>
-        </div>
+        <footer>
+            <p>Cyber Security Tools Repository • Community Edition</p>
+        </footer>
     </div>
+    
     <script src="script.js"></script>
 </body>
 </html>
