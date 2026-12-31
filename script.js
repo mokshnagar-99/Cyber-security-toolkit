@@ -880,8 +880,13 @@ function renderDashboard() {
 function updateStats() {
     const totalTools = Object.values(toolsData).reduce((sum, arr) => sum + arr.length, 0);
     const totalCategories = Object.keys(toolsData).length;
-    document.getElementById('totalTools').textContent = totalTools;
-    document.getElementById('totalCategories').textContent = totalCategories;
+    const toolsEl = document.getElementById('totalTools');
+    const catsEl = document.getElementById('totalCategories');
+    const execsEl = document.getElementById('totalExecutions');
+    if (toolsEl) toolsEl.textContent = totalTools;
+    if (catsEl) catsEl.textContent = totalCategories;
+    if (execsEl) execsEl.textContent = '0';
+    console.log('Stats updated:', totalTools, 'tools,', totalCategories, 'categories');
 }
 
 // ============================================
