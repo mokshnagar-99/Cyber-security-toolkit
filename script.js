@@ -58,6 +58,7 @@ function updateStats() {
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
     updateStats();
+    renderDashboard();
     renderTools('recon');
     
     // Nav links
@@ -82,3 +83,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // Dashboard initial load
     document.querySelector('.sidebar nav ul li a.active').click();
 });
+
+function renderDashboard() {
+    const grid = document.getElementById('toolsGrid');
+    grid.innerHTML = '';
+    
+    const allTools = [];
+    Object.values(toolsData).forEach(arr => allTools.push(...arr));
+    
+    // Show first 6 tools as featured
+    const featured = allTools.slice(0, 6);
+    featured.forEach(tool => {
+        const card = document.createElement('div');
+        card.className = 'tool-card';
+        card.innerHTML = `
+            <h3>${tool.name}</h3>
+            <p>${tool.description}</p>
+            <span class="category">${tool.category}</span>
+        `;
+        grid.appendChild(card);
+    });
+}

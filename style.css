@@ -6,54 +6,78 @@
 
 body {
     font-family: 'Space Mono', monospace;
-    background: #0a0a0f;
+    background: #050510;
     color: #00ff88;
     min-height: 100vh;
     overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 30% 20%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(0, 255, 136, 0.02) 0%, transparent 50%);
+    pointer-events: none;
 }
 
 .terminal {
     height: 100vh;
     display: flex;
     flex-direction: column;
+    position: relative;
 }
 
 .header {
-    background: #111;
-    padding: 20px;
+    background: linear-gradient(135deg, #0a0a15 0%, #1a1a2e 100%);
+    padding: 25px 30px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 15px;
+    border-bottom: 1px solid #333;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .dot {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
-.dot-red { background: #ff5f5f; }
-.dot-green { background: #5fff5f; }
-.dot-yellow { background: #ffd65f; }
+.dot-red { background: #ff5f5f; box-shadow: 0 0 10px #ff5f5f; }
+.dot-green { background: #5fff5f; box-shadow: 0 0 10px #5fff5f; }
+.dot-yellow { background: #ffd65f; box-shadow: 0 0 10px #ffd65f; }
 
-.h1 {
+.title {
     color: #00ff88;
-    font-size: 24px;
+    font-size: 22px;
     letter-spacing: 4px;
     text-transform: uppercase;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ff88;
 }
 
 .container {
     flex: 1;
     display: flex;
     width: 100%;
+    gap: 30px;
 }
 
 .sidebar {
-    width: 250px;
-    background: #1a1a24;
-    padding: 30px 20px;
-    border-right: 1px solid #333;
+    width: 280px;
+    background: linear-gradient(180deg, #121220 0%, #1a1a2e 100%);
+    padding: 35px 25px;
+    border-right: 1px solid #2a2a3a;
+    position: sticky;
+    top: 80px;
+    align-self: start;
 }
 
 .sidebar nav ul {
@@ -61,31 +85,50 @@ body {
 }
 
 .sidebar nav ul li {
-    margin: 20px 0;
+    margin-bottom: 20px;
 }
 
 .sidebar nav ul li a {
     color: #00ff88;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
     display: block;
-    padding: 10px 15px;
-    border-radius: 4px;
-    transition: all 0.3s;
+    padding: 12px 15px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar nav ul li a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.sidebar nav ul li a:hover::before {
+    left: 100%;
 }
 
 .sidebar nav ul li a:hover,
 .sidebar nav ul li a.active {
-    background: #00ff88;
-    color: #0a0a0f;
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    box-shadow: inset 0 0 15px rgba(0, 255, 136, 0.1);
 }
 
 .main-content {
     flex: 1;
-    padding: 40px;
+    padding: 40px 35px;
     overflow-y: auto;
+    min-height: 600px;
 }
 
 section {
@@ -97,11 +140,12 @@ section.active {
 }
 
 .panel {
-    background: #1a1a24;
-    border: 1px solid #333;
-    border-radius: 8px;
+    background: rgba(10, 10, 15, 0.8);
+    border: 1px solid #2a2a3a;
+    border-radius: 10px;
     padding: 30px;
     margin-bottom: 30px;
+    backdrop-filter: blur(10px);
 }
 
 .panel h2 {
@@ -109,53 +153,86 @@ section.active {
     margin-bottom: 25px;
     text-transform: uppercase;
     letter-spacing: 2px;
-    font-size: 20px;
+    font-size: 19px;
+    padding-bottom: 12px;
     border-bottom: 1px solid #333;
-    padding-bottom: 15px;
+    position: relative;
+}
+
+.panel h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, #00ff88, #5fff5f);
+    border-radius: 2px;
 }
 
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 20px;
 }
 
 .tool-card {
-    background: #2a2a3a;
-    border: 1px solid #444;
-    border-radius: 6px;
+    background: #1a1a2a;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
     padding: 25px;
-    transition: all 0.3s;
+    transition: all 0.3s ease;
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #00ff88, #5fff5f);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tool-card:hover::before {
+    opacity: 1;
 }
 
 .tool-card:hover {
     border-color: #00ff88;
-    transform: translateY(-2px);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .tool-card h3 {
     color: #00ff88;
-    margin-bottom: 10px;
-    font-size: 18px;
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: bold;
 }
 
 .tool-card p {
-    color: #666;
-    font-size: 14px;
+    color: #555;
+    font-size: 13px;
     line-height: 1.5;
 }
 
 .tool-card .category {
     display: inline-block;
-    padding: 3px 8px;
+    padding: 2px 6px;
     background: #00ff88;
     color: #0a0a0f;
-    border-radius: 4px;
-    font-size: 11px;
+    border-radius: 3px;
+    font-size: 10px;
     text-transform: uppercase;
-    margin-top: 10px;
     font-weight: bold;
+    margin-top: 10px;
+    letter-spacing: 1px;
 }
 
 .stat {
@@ -167,24 +244,25 @@ section.active {
 
 .stat-number {
     color: #00ff88;
-    font-size: 36px;
+    font-size: 32px;
     font-weight: bold;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 .stat-label {
     color: #666;
-    font-size: 12px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
 footer {
-    background: #111;
+    background: #0a0a12;
     padding: 20px;
     text-align: center;
-    color: #666;
-    font-size: 12px;
+    color: #555;
+    font-size: 11px;
+    border-top: 1px solid #2a2a3a;
 }
 
 @media (max-width: 768px) {
@@ -193,5 +271,13 @@ footer {
     }
     .main-content {
         padding: 20px;
+    }
+    
+    .header {
+        padding: 15px 20px;
+    }
+    
+    .container {
+        gap: 15px;
     }
 }
