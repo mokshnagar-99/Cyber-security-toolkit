@@ -7,7 +7,60 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        .legal-disclaimer {
+            margin: 20px 30px 0 !important;
+            padding: 20px 25px !important;
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.15), rgba(139, 0, 0, 0.25)) !important;
+            border: 3px solid #ff0000 !important;
+            border-radius: 8px !important;
+            display: flex !important;
+            gap: 18px !important;
+            align-items: flex-start !important;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.3), inset 0 0 30px rgba(255, 0, 0, 0.05) !important;
+            animation: disclaimerPulse 2s ease-in-out infinite !important;
+        }
+        .legal-disclaimer .disclaimer-icon {
+            font-size: 36px !important;
+            flex-shrink: 0 !important;
+            animation: disclaimerBlink 1s ease-in-out infinite !important;
+        }
+        .legal-disclaimer .disclaimer-content {
+            flex: 1 !important;
+        }
+        .legal-disclaimer .disclaimer-title {
+            color: #ff0000 !important;
+            font-family: 'Space Mono', monospace !important;
+            font-size: 18px !important;
+            font-weight: bold !important;
+            text-transform: uppercase !important;
+            letter-spacing: 2px !important;
+            margin-bottom: 10px !important;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5) !important;
+            border-bottom: 2px solid rgba(255, 0, 0, 0.4) !important;
+            padding-bottom: 8px !important;
+        }
+        .legal-disclaimer .disclaimer-text {
+            color: #ffcccc !important;
+            font-family: 'Courier New', monospace !important;
+            font-size: 13px !important;
+            line-height: 1.7 !important;
+        }
+        .legal-disclaimer .disclaimer-text strong {
+            color: #ff0000 !important;
+            font-weight: bold !important;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+        }
+        @keyframes disclaimerPulse {
+            0%, 100% { box-shadow: 0 0 25px rgba(255, 0, 0, 0.3), inset 0 0 30px rgba(255, 0, 0, 0.05); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 0, 0.5), inset 0 0 30px rgba(255, 0, 0, 0.1); }
+        }
+        @keyframes disclaimerBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
 </head>
 <body>
     <div class="terminal">
