@@ -947,48 +947,57 @@ document.addEventListener('keydown', (e) => {
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    updateStats();
-    renderDashboard();
+    try {
+        updateStats();
+        renderDashboard();
 
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            navLinks.forEach(l => l.classList.remove('active'));
-            link.classList.add('active');
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
 
-            const section = link.dataset.section;
-            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-            document.getElementById(section).classList.add('active');
+                const section = link.dataset.section;
+                document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
 
-            if (section !== 'dashboard') {
-                renderTools(section);
-            }
+                if (section !== 'dashboard') {
+                    renderTools(section);
+                }
+            });
         });
-    });
 
-    document.querySelector('.nav-link.active').click();
+        document.querySelector('.nav-link.active').click();
 
-    fetchCyberNews();
-    initMatrixRain();
-    startUptime();
+        fetchCyberNews();
+        initMatrixRain();
+        startUptime();
 
-    document.getElementById('closeTerminal').addEventListener('click', closeTerminal);
-    document.getElementById('closeToolModal').addEventListener('click', closeToolModal);
-    document.getElementById('refreshBtn').addEventListener('click', fetchCyberNews);
+        document.getElementById('closeTerminal').addEventListener('click', closeTerminal);
+        document.getElementById('closeToolModal').addEventListener('click', closeToolModal);
+        document.getElementById('refreshBtn').addEventListener('click', fetchCyberNews);
 
-    // Install tab switching
-    document.querySelectorAll('.install-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            document.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.install-pane').forEach(p => p.classList.remove('active'));
-            tab.classList.add('active');
-            document.getElementById('install-' + tab.dataset.os).classList.add('active');
+        // Install tab switching
+        document.querySelectorAll('.install-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.install-pane').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById('install-' + tab.dataset.os).classList.add('active');
+            });
         });
-    });
 
-    // Click overlay to close modal
-    toolModal.addEventListener('click', (e) => {
-        if (e.target === toolModal) closeToolModal();
-    });
+        // Click overlay to close modal
+        toolModal.addEventListener('click', (e) => {
+            if (e.target === toolModal) closeToolModal();
+        });
+    } catch (err) {
+        console.error('App initialization error:', err);
+        // Fallback: set stats directly
+        const toolsEl = document.getElementById('totalTools');
+        const catsEl = document.getElementById('totalCategories');
+        if (toolsEl) toolsEl.textContent = '20';
+        if (catsEl) catsEl.textContent = '4';
+    }
 });
