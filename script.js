@@ -1063,6 +1063,645 @@ function updateNewsTime(element) {
 }
 
 // ============================================
+// LEARNING HUB - 12 EDUCATIONAL MODULES
+// ============================================
+
+const glossaryData = [
+    { term: 'APT', def: 'Advanced Persistent Threat - A prolonged, targeted attack where an intruder gains access and remains undetected for an extended period.', category: 'Threats' },
+    { term: 'Blue Team', def: 'Defenders who monitor, detect, and respond to security incidents within an organization.', category: 'Roles' },
+    { term: 'Red Team', def: 'Offensive security professionals who simulate real-world attacks to test defenses.', category: 'Roles' },
+    { term: 'Bug Bounty', def: 'A program where organizations reward researchers for finding and reporting vulnerabilities.', category: 'Career' },
+    { term: 'Brute Force', def: 'An attack method that systematically tries all possible combinations until the correct one is found.', category: 'Attacks' },
+    { term: 'C2 (Command & Control)', def: 'Infrastructure used by attackers to communicate with and control compromised systems.', category: 'Threats' },
+    { term: 'CVE', def: 'Common Vulnerabilities and Exposures - A standardized identifier for publicly known security vulnerabilities.', category: 'Standards' },
+    { term: 'CTF', def: 'Capture The Flag - A cybersecurity competition where participants solve security challenges.', category: 'Career' },
+    { term: 'Cyber Kill Chain', def: 'A framework by Lockheed Martin describing the stages of a cyberattack from reconnaissance to actions on objectives.', category: 'Frameworks' },
+    { term: 'DFIR', def: 'Digital Forensics and Incident Response - The practice of investigating and responding to security breaches.', category: 'Forensics' },
+    { term: 'DNS Spoofing', def: 'An attack that corrupts DNS cache to redirect users to malicious websites.', category: 'Attacks' },
+    { term: 'EDR', def: 'Endpoint Detection and Response - Security solutions that monitor endpoint activities for threats.', category: 'Defense' },
+    { term: 'Exploit', def: 'Code or technique that takes advantage of a vulnerability to cause unintended behavior.', category: 'Attacks' },
+    { term: 'Hashing', def: 'Converting data into a fixed-size string of characters, used for integrity verification and password storage.', category: 'Crypto' },
+    { term: 'HoneyPot', def: 'A decoy system designed to attract and monitor attacker activity.', category: 'Defense' },
+    { term: 'IDS/IPS', def: 'Intrusion Detection/Prevention System - Monitors network traffic for suspicious activity.', category: 'Defense' },
+    { term: 'IOC', def: 'Indicator of Compromise - Evidence suggesting a system has been breached.', category: 'Forensics' },
+    { term: 'Lateral Movement', def: 'Techniques attackers use to move through a network after initial compromise.', category: 'Attacks' },
+    { term: 'Malware', def: 'Malicious software designed to damage, disrupt, or gain unauthorized access.', category: 'Threats' },
+    { term: 'MITRE ATT&CK', def: 'A globally accessible knowledge base of adversary tactics and techniques.', category: 'Frameworks' },
+    { term: 'OSINT', def: 'Open Source Intelligence - Gathering information from publicly available sources.', category: 'Recon' },
+    { term: 'OWASP Top 10', def: 'A list of the most critical web application security risks.', category: 'Standards' },
+    { term: 'Payload', def: 'The part of an exploit that performs the desired action on the target system.', category: 'Attacks' },
+    { term: 'Pentest', def: 'Penetration Testing - An authorized simulated attack to evaluate security posture.', category: 'Career' },
+    { term: 'Phishing', def: 'Social engineering attack that disguises as legitimate communication to steal credentials.', category: 'Attacks' },
+    { term: 'Pivot', def: 'Using a compromised system to attack other systems in the network.', category: 'Attacks' },
+    { term: 'Reconnaissance', def: 'The phase of gathering information about a target before an attack.', category: 'Recon' },
+    { term: 'Reverse Shell', def: 'A shell that connects back to the attacker machine, giving them control.', category: 'Attacks' },
+    { term: 'Risk Assessment', def: 'The process of identifying, evaluating, and prioritizing risks to an organization.', category: 'Defense' },
+    { term: 'Rootkit', def: 'Malicious software that hides its presence and provides root-level access.', category: 'Threats' },
+    { term: 'Social Engineering', def: 'Manipulating people into divulging confidential information or performing actions.', category: 'Attacks' },
+    { term: 'SQL Injection', def: 'An attack that inserts malicious SQL code into application queries to manipulate databases.', category: 'Attacks' },
+    { term: 'Steganography', def: 'The practice of hiding data within other non-suspicious files or media.', category: 'Forensics' },
+    { term: 'Threat Hunting', def: 'Proactively searching for threats that have evaded detection systems.', category: 'Defense' },
+    { term: 'Vulnerability', def: 'A weakness in a system that can be exploited by threats.', category: 'Standards' },
+    { term: 'Watering Hole', def: 'An attack that compromises a website frequently visited by the target group.', category: 'Attacks' },
+    { term: 'White Hat', def: 'An ethical hacker who uses skills legally to improve security.', category: 'Roles' },
+    { term: 'XSS', def: 'Cross-Site Scripting - Injecting malicious scripts into web pages viewed by other users.', category: 'Attacks' },
+    { term: 'Zero-Day', def: 'A vulnerability unknown to the vendor with no patch available.', category: 'Threats' },
+    { term: 'Subnetting', def: 'Dividing a network into smaller logical segments for security and performance.', category: 'Networking' },
+    { term: 'VPN', def: 'Virtual Private Network - Creates an encrypted tunnel for secure remote access.', category: 'Networking' },
+    { term: 'Firewall', def: 'A network security device that monitors and filters traffic based on rules.', category: 'Defense' },
+    { term: 'Privilege Escalation', def: 'Exploiting a flaw to gain higher access permissions than originally granted.', category: 'Attacks' },
+    { term: 'Credential Harvesting', def: 'Collecting usernames and passwords through various attack techniques.', category: 'Attacks' },
+    { term: 'Enumeration', def: 'Identifying and extracting information about systems, users, and services.', category: 'Recon' },
+    { term: 'Fuzzing', def: 'Sending malformed or random data to a system to discover vulnerabilities.', category: 'Attacks' },
+    { term: 'Sandboxing', def: 'Isolating code or processes to prevent them from affecting the rest of the system.', category: 'Defense' },
+    { term: 'Supply Chain Attack', def: 'Compromising a trusted software or hardware supplier to reach downstream targets.', category: 'Threats' },
+    { term: 'War Driving', def: 'Searching for wireless networks while moving around in a vehicle.', category: 'Recon' },
+    { term: 'Whaling', def: 'A targeted phishing attack aimed at high-profile individuals like executives.', category: 'Attacks' }
+];
+
+const pathsData = [
+    {
+        level: 'beginner', title: 'Cybersecurity Foundations', duration: '0 - 6 Months',
+        steps: [
+            '<strong>Learn Networking Basics</strong> - Understand OSI model, TCP/IP, DNS, HTTP, ports, and protocols.',
+            '<strong>Master Linux</strong> - Install Kali Linux, learn file system navigation, permissions, and command line.',
+            '<strong>Learn Python Basics</strong> - Write scripts for automation, understand variables, loops, functions, and libraries.',
+            '<strong>Study Security Fundamentals</strong> - CIA triad, common attack types, encryption basics, and authentication.',
+            '<strong>Set Up Home Lab</strong> - Install VirtualBox, deploy Kali + Metasploitable + DVWA for safe practice.',
+            '<strong>Practice on TryHackMe</strong> - Complete the Pre-Security and Beginner paths for guided learning.',
+            '<strong>Take Security+</strong> - Study for and pass CompTIA Security+ to validate foundational knowledge.'
+        ]
+    },
+    {
+        level: 'intermediate', title: 'Offensive Security Skills', duration: '6 - 18 Months',
+        steps: [
+            '<strong>Web Application Security</strong> - Learn OWASP Top 10, SQLi, XSS, CSRF, SSRF through PortSwigger labs.',
+            '<strong>Active Directory Attacks</strong> - Study Kerberoasting, Pass-the-Hash, DCSync, and lateral movement.',
+            '<strong>Scripting & Automation</strong> - Build tools with Python, Bash, and PowerShell for penetration testing.',
+            '<strong>Network Penetration</strong> - Master Nmap, Metasploit, proxy chains, and pivoting techniques.',
+            '<strong>CTF Competitions</strong> - Participate in CTFtime events and solve challenges on HackTheBox.',
+            '<strong>Bug Bounty Programs</strong> - Start hunting on HackerOne and Bugcrowd for real-world experience.',
+            '<strong>Pursue CEH or GPEN</strong> - Obtain intermediate certifications to advance your career.'
+        ]
+    },
+    {
+        level: 'advanced', title: 'Expert & Specialization', duration: '18+ Months',
+        steps: [
+            '<strong>Red Team Operations</strong> - Learn advanced adversary emulation, C2 frameworks, and evasion techniques.',
+            '<strong>Malware Analysis</strong> - Reverse engineer malware using IDA Pro, Ghidra, and debuggers.',
+            '<strong>Cloud Security</strong> - Master AWS, Azure, and GCP security testing and configuration review.',
+            '<strong>OSCP Certification</strong> - Prepare for the gold-standard hands-on penetration testing exam.',
+            '<strong>Custom Exploit Development</strong> - Write buffer overflows, ROP chains, and kernel exploits.',
+            '<strong>Security Research</strong> - Discover zero-days, contribute to CVE database, and publish findings.',
+            '<strong>Lead & Mentor</strong> - Conduct red team engagements, write reports, and train junior analysts.'
+        ]
+    }
+];
+
+const cheatData = [
+    { name: 'Nmap', cmds: [
+        { cmd: 'nmap -sV target', desc: 'Service version detection' },
+        { cmd: 'nmap -sC target', desc: 'Default scripts scan' },
+        { cmd: 'nmap -A target', desc: 'Aggressive scan (OS, scripts, traceroute)' },
+        { cmd: 'nmap -p- target', desc: 'Scan all 65535 ports' },
+        { cmd: 'nmap -sn 192.168.1.0/24', desc: 'Ping sweep / host discovery' },
+        { cmd: 'nmap --script vuln target', desc: 'Vulnerability detection scripts' },
+        { cmd: 'nmap -oN scan.txt target', desc: 'Save output to file' }
+    ]},
+    { name: 'Metasploit', cmds: [
+        { cmd: 'msfconsole', desc: 'Launch Metasploit console' },
+        { cmd: 'search exploit_name', desc: 'Search for modules' },
+        { cmd: 'use exploit/...', desc: 'Select an exploit module' },
+        { cmd: 'set RHOSTS target', desc: 'Set target host' },
+        { cmd: 'set PAYLOAD ...', desc: 'Select payload (e.g. reverse_tcp)' },
+        { cmd: 'exploit', desc: 'Run the exploit' },
+        { cmd: 'sessions -l', desc: 'List active sessions' }
+    ]},
+    { name: 'SQLmap', cmds: [
+        { cmd: 'sqlmap -u "URL?id=1"', desc: 'Test URL parameter' },
+        { cmd: 'sqlmap -u "URL" --dbs', desc: 'Enumerate databases' },
+        { cmd: 'sqlmap -u "URL" -D db --tables', desc: 'List tables in database' },
+        { cmd: 'sqlmap -u "URL" -D db -T users --dump', desc: 'Dump table contents' },
+        { cmd: 'sqlmap -u "URL" --batch', desc: 'Automated (no prompts)' },
+        { cmd: 'sqlmap -r request.txt', desc: 'Test from saved request file' }
+    ]},
+    { name: 'Wireshark/TShark', cmds: [
+        { cmd: 'wireshark', desc: 'Launch GUI' },
+        { cmd: 'tshark -i eth0', desc: 'Capture on interface (CLI)' },
+        { cmd: 'filter: http', desc: 'Display HTTP traffic' },
+        { cmd: 'filter: ip.addr==10.0.0.1', desc: 'Filter by IP' },
+        { cmd: 'filter: tcp.port==443', desc: 'Filter by port' },
+        { cmd: 'Ctrl+R', desc: 'Reload capture' }
+    ]},
+    { name: 'Linux Essentials', cmds: [
+        { cmd: 'ls -la', desc: 'List files with details' },
+        { cmd: 'find / -name "file"', desc: 'Find file by name' },
+        { cmd: 'grep -r "pattern" .', desc: 'Recursive text search' },
+        { cmd: 'chmod 755 file', desc: 'Set file permissions' },
+        { cmd: 'ps aux', desc: 'List running processes' },
+        { cmd: 'netstat -tuln', desc: 'List listening ports' },
+        { cmd: 'cat file | grep x | sort', desc: 'Pipe commands together' }
+    ]},
+    { name: 'Hashing & Crypto', cmds: [
+        { cmd: 'hash-identifier', desc: 'Identify hash type' },
+        { cmd: 'john --wordlist=rockyou.txt hash.txt', desc: 'Crack with John' },
+        { cmd: 'hashcat -m 0 hash.txt rockyou.txt', desc: 'Crack with Hashcat (MD5)' },
+        { cmd: 'hashcat -m 1000 hash.txt rockyou.txt', desc: 'Crack NTLM hashes' },
+        { cmd: 'sha256sum file', desc: 'Generate SHA-256 hash' },
+        { cmd: 'openssl enc -d -aes-256-cbc', desc: 'Decrypt AES-256' }
+    ]}
+];
+
+const certsData = [
+    {
+        name: 'CompTIA Security+', provider: 'CompTIA',
+        desc: 'Industry-entry certification covering threats, attacks, cryptography, identity management, and risk management. Widely recognized as the starting point for cybersecurity careers.',
+        duration: '3-6 months study', questions: '90 questions', price: '$392 USD', difficulty: 'easy'
+    },
+    {
+        name: 'Certified Ethical Hacker (CEH)', provider: 'EC-Council',
+        desc: 'Covers 20 modules including reconnaissance, scanning, enumeration, system hacking, web app hacking, and cloud security. Practical and theoretical knowledge of offensive tools.',
+        duration: '3-6 months study', questions: '125 questions', price: '$1,199 USD', difficulty: 'medium'
+    },
+    {
+        name: 'OSCP', provider: 'Offensive Security',
+        desc: 'The gold-standard hands-on penetration testing certification. 24-hour practical exam where you must compromise multiple machines and write a professional report.',
+        duration: '6-12 months preparation', questions: '24-hour practical lab', price: '$1,599+ USD', difficulty: 'hard'
+    },
+    {
+        name: 'GPEN', provider: 'SANS / GIAC',
+        desc: 'SANS Institute certification focusing on penetration testing methodologies, network exploitation, web app testing, and professional report writing.',
+        duration: '4-6 months study', questions: '115 questions', price: '$9,495+ USD (course)', difficulty: 'hard'
+    },
+    {
+        name: 'CRTP', provider: 'Altered Security',
+        desc: 'Certified Red Team Professional - Focused entirely on Active Directory attacks in a hands-on lab environment. Highly respected in the red team community.',
+        duration: '2-4 months preparation', questions: '48-hour practical exam', price: '$599+ USD', difficulty: 'hard'
+    },
+    {
+        name: 'eJPT', provider: 'eLearnSecurity',
+        desc: 'eLearnSecurity Junior Penetration Tester - An affordable, fully practical entry-level certification with a 48-hour hands-on exam.',
+        duration: '2-3 months study', questions: '48-hour practical exam', price: '$249+ USD', difficulty: 'easy'
+    }
+];
+
+const ctfData = [
+    { icon: '🎯', name: 'TryHackMe', desc: 'Beginner-friendly guided rooms with hands-on labs. Perfect for learning cybersecurity from zero with structured paths.', tags: ['Beginner', 'Guided', 'Web', 'Networking'], url: 'https://tryhackme.com' },
+    { icon: '🏴', name: 'HackTheBox', desc: 'Intermediate to advanced machines and challenges. Build your skills with realistic penetration testing scenarios.', tags: ['Intermediate', 'Machines', 'Challenges'], url: 'https://hackthebox.com' },
+    { icon: '🏴‍☠️', name: 'OverTheWire', desc: 'Classic wargames starting with Bandit (Linux basics) and Natas (web security). Learn by doing in a fun format.', tags: ['Beginner', 'Wargames', 'Linux', 'Web'], url: 'https://overthewire.org' },
+    { icon: '🚩', name: 'PicoCTF', desc: 'Free computer security competition designed for beginners. Great introduction to CTF-style challenges.', tags: ['Beginner', 'Students', 'Varied'], url: 'https://picoctf.org' },
+    { icon: '📅', name: 'CTFtime', desc: 'Directory of CTF competitions worldwide. Find upcoming events, browse writeups, and track your team performance.', tags: ['Events', 'Community', 'Competitions'], url: 'https://ctftime.org' },
+    { icon: '💿', name: 'VulnHub', desc: 'Downloadable vulnerable virtual machines for offline practice. Deploy and hack at your own pace.', tags: ['Offline', 'VMs', 'All Levels'], url: 'https://vulnhub.com' },
+    { icon: '🔐', name: 'Root-Me', desc: 'Over 400 challenges across web, programming, crypto, forensics, and networking. Solve and learn progressively.', tags: ['All Levels', 'Varied', 'Crypto', 'Forensics'], url: 'https://root-me.org' },
+    { icon: '🌐', name: 'PortSwigger Academy', desc: 'Free web security labs from the creators of Burp Suite. The best resource for learning web application security.', tags: ['Free', 'Web', 'Beginner-Advanced'], url: 'https://portswigger.net/web-security' },
+    { icon: '🧪', name: 'PentesterLab', desc: 'Hands-on exercises teaching penetration testing techniques step by step. Great for systematic learning.', tags: ['Hands-on', 'Web', 'Systematic'], url: 'https://pentesterlab.com' },
+    { icon: '🔑', name: 'CryptoHack', desc: 'Learn cryptography through interactive challenges. From basic ciphers to modern crypto attacks.', tags: ['Crypto', 'Interactive', 'All Levels'], url: 'https://cryptohack.org' }
+];
+
+const homelabData = [
+    { title: 'Step 1: Install Virtualization Software', content: '<p>Download and install <strong>VirtualBox</strong> (free) or <strong>VMware Workstation Player</strong> from their official websites. Both allow you to run multiple virtual machines on your computer safely.</p><ol><li>Go to <code>virtualbox.org</code> and download the latest version</li><li>Run the installer with default settings</li><li>Restart your computer if prompted</li></ol>' },
+    { title: 'Step 2: Install Kali Linux VM', content: '<p>Kali Linux is the primary penetration testing distribution with 600+ pre-installed security tools.</p><ol><li>Download the <strong>Kali Linux VirtualBox image</strong> from <code>offensive-security.com</code></li><li>In VirtualBox: <code>File > Import Appliance</code></li><li>Select the downloaded .ova file and click <code>Import</code></li><li>Start the VM and login (default: <code>root / toor</code>)</li></ol>' },
+    { title: 'Step 3: Deploy Metasploitable 2', content: '<p>A deliberately vulnerable Linux VM for practicing exploits safely.</p><ol><li>Download from <code>sourceforge.net/projects/metasploitable</code></li><li>Import into VirtualBox (don\'t start it yet)</li><li>Change network adapter to <strong>Host-Only Adapter</strong></li><li>Start the VM - do NOT expose it to the internet</li></ol>' },
+    { title: 'Step 4: Deploy DVWA', content: '<p>Damn Vulnerable Web Application - a PHP/MySQL web app for practicing web attacks.</p><ol><li>Download from <code>github.com/digininja/DVWA</code></li><li>Place in <code>/var/www/html/</code> on your Kali machine</li><li>Start Apache: <code>service apache2 start</code></li><li>Start MySQL: <code>service mysql start</code></li><li>Browse to <code>http://localhost/DVWA</code></li></ol>' },
+    { title: 'Step 5: Network Configuration', content: '<p>Set up an isolated network so your lab cannot be reached from the outside.</p><ul><li>Use <strong>Host-Only Adapter</strong> for all lab VMs</li><li>Verify Kali cannot reach the internet while testing</li><li>Create snapshots before any exploit attempt</li><li>Never connect vulnerable VMs to your production network</li></ul>' },
+    { title: 'Step 6: Take Snapshots', content: '<p>Snapshots let you instantly restore a VM to a clean state.</p><ol><li>Power off each VM after initial setup</li><li>Right-click VM > <code>Take Snapshot</code></li><li>Name it "Clean State"</li><li>Restore this snapshot before each practice session</li></ol><div class="info-box"><div class="info-title">Pro Tip</div><p>Always snapshot before running an exploit. If something breaks, one click restores everything.</p></div>' }
+];
+
+const vulnAppsData = [
+    { icon: '🛡️', name: 'DVWA', desc: 'Damn Vulnerable Web Application - PHP/MySQL app with brute force, SQLi, XSS, CSRF, and file inclusion vulnerabilities at multiple difficulty levels.', tags: ['PHP', 'SQLi', 'XSS', 'CSRF'], url: 'https://github.com/digininja/DVWA' },
+    { icon: '🐐', name: 'Juice Shop', desc: 'Modern OWASP-based vulnerable web app written in Node.js. 100+ challenges covering all OWASP Top 10 and beyond.', tags: ['Node.js', 'OWASP', '100+ Challenges'], url: 'https://github.com/juice-shop/juice-shop' },
+    { icon: '🎓', name: 'WebGoat', desc: 'Deliberately insecure application by OWASP for teaching web application security lessons. Designed as a training tool.', tags: ['Java', 'OWASP', 'Training'], url: 'https://github.com/WebGoat/WebGoat' },
+    { icon: '🐛', name: 'bWAPP', desc: 'Buggy Web Application - A PHP app with 100+ web vulnerabilities for ethical hacking and security testing practice.', tags: ['PHP', '100+ Vulns', 'All Levels'], url: 'https://www.itsecgames.com' },
+    { icon: '🧬', name: 'Mutillidae', desc: 'Deliberately vulnerable web app with OWASP Top 10, SQL injection, XSS, and more. Available as a VMware image.', tags: ['PHP', 'OWASP', 'VM Available'], url: 'https://github.com/webpwnized/mutillidae' },
+    { icon: '🧪', name: 'VulnHub VMs', desc: 'Collection of intentionally vulnerable VMs for offline practice. Download, deploy, and hack at your own pace.', tags: ['Offline', 'Various', 'All Levels'], url: 'https://vulnhub.com' }
+];
+
+const networkingData = {
+    osi: [
+        { layer: '7 - Application', proto: 'HTTP, FTP, SMTP, DNS, SSH', desc: 'User-facing protocols and services' },
+        { layer: '6 - Presentation', proto: 'SSL/TLS, JPEG, ASCII, MPEG', desc: 'Data formatting, encryption, compression' },
+        { layer: '5 - Session', proto: 'NetBIOS, RPC, PPTP', desc: 'Manages sessions between applications' },
+        { layer: '4 - Transport', proto: 'TCP, UDP', desc: 'End-to-end communication, ports, reliability' },
+        { layer: '3 - Network', proto: 'IP, ICMP, OSPF, BGP', desc: 'Routing, addressing, packet forwarding' },
+        { layer: '2 - Data Link', proto: 'Ethernet, ARP, MAC, Switches', desc: 'Frame delivery, MAC addressing, error detection' },
+        { layer: '1 - Physical', proto: 'Cables, Hubs, Signals, Fibers', desc: 'Raw bit transmission over physical medium' }
+    ],
+    ports: [
+        { port: '21', service: 'FTP', desc: 'File Transfer Protocol - unencrypted file transfers' },
+        { port: '22', service: 'SSH', desc: 'Secure Shell - encrypted remote access (also SCP, SFTP)' },
+        { port: '23', service: 'Telnet', desc: 'Unencrypted remote access - avoid, use SSH instead' },
+        { port: '25', service: 'SMTP', desc: 'Simple Mail Transfer Protocol - sending emails' },
+        { port: '53', service: 'DNS', desc: 'Domain Name System - resolves domain names to IPs' },
+        { port: '80', service: 'HTTP', desc: 'Hypertext Transfer Protocol - unencrypted web traffic' },
+        { port: '110', service: 'POP3', desc: 'Post Office Protocol - email retrieval' },
+        { port: '143', service: 'IMAP', desc: 'Internet Message Access Protocol - email sync' },
+        { port: '443', service: 'HTTPS', desc: 'HTTP Secure - encrypted web traffic (TLS/SSL)' },
+        { port: '445', service: 'SMB', desc: 'Server Message Block - Windows file sharing' },
+        { port: '3306', service: 'MySQL', desc: 'MySQL database server' },
+        { port: '3389', service: 'RDP', desc: 'Remote Desktop Protocol - Windows remote access' },
+        { port: '5432', service: 'PostgreSQL', desc: 'PostgreSQL database server' },
+        { port: '8080', service: 'HTTP-Alt', desc: 'Common alternative HTTP port (proxies, apps)' }
+    ],
+    subnetting: '<p>Subnetting divides a network into smaller sub-networks for security and performance.</p><ul><li><strong>Class A:</strong> 0.0.0.0 - 127.255.255.255 (/8) - 16M hosts</li><li><strong>Class B:</strong> 128.0.0.0 - 191.255.255.255 (/16) - 65K hosts</li><li><strong>Class C:</strong> 192.0.0.0 - 223.255.255.255 (/24) - 254 hosts</li><li><strong>Private ranges:</strong> 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</li><li><strong>192.168.1.0/24</strong> = 254 usable hosts (192.168.1.1 - 192.168.1.254)</li></ul>',
+    tcpUdp: '<p><strong>TCP</strong> (Transmission Control Protocol): Connection-oriented, reliable, ordered delivery. Uses 3-way handshake (SYN > SYN-ACK > ACK). Used for HTTP, SSH, FTP, email.</p><p><strong>UDP</strong> (User Datagram Protocol): Connectionless, fast, no guarantee of delivery. Used for DNS queries, streaming, gaming, VoIP.</p>'
+};
+
+const linuxData = [
+    { group: 'File Navigation', cmds: [
+        { cmd: 'pwd', desc: 'Print current working directory' },
+        { cmd: 'ls -la', desc: 'List all files with details' },
+        { cmd: 'cd /path/to/dir', desc: 'Change directory' },
+        { cmd: 'find / -name "file"', desc: 'Find file by name system-wide' },
+        { cmd: 'locate filename', desc: 'Quick file search using database' },
+        { cmd: 'tree', desc: 'Display directory structure as tree' }
+    ]},
+    { group: 'File Operations', cmds: [
+        { cmd: 'cp source dest', desc: 'Copy file or directory' },
+        { cmd: 'mv old new', desc: 'Move or rename file' },
+        { cmd: 'rm file', desc: 'Remove file (rm -rf for force)' },
+        { cmd: 'cat file', desc: 'Display file contents' },
+        { cmd: 'less file', desc: 'View large files with scrolling' },
+        { cmd: 'head -n 20 file', desc: 'Show first 20 lines' }
+    ]},
+    { group: 'Permissions', cmds: [
+        { cmd: 'ls -la', desc: 'View file permissions' },
+        { cmd: 'chmod 755 file', desc: 'Set read/write/execute permissions' },
+        { cmd: 'chmod +x script.sh', desc: 'Make file executable' },
+        { cmd: 'chown user:group file', desc: 'Change file owner' },
+        { cmd: 'sudo command', desc: 'Run command as root' },
+        { cmd: 'umask 022', desc: 'Set default permission mask' }
+    ]},
+    { group: 'Processes & System', cmds: [
+        { cmd: 'ps aux', desc: 'List all running processes' },
+        { cmd: 'top / htop', desc: 'Real-time process monitor' },
+        { cmd: 'kill PID', desc: 'Terminate a process' },
+        { cmd: 'df -h', desc: 'Show disk usage' },
+        { cmd: 'free -h', desc: 'Show memory usage' },
+        { cmd: 'uname -a', desc: 'Show kernel information' }
+    ]},
+    { group: 'Networking', cmds: [
+        { cmd: 'ip addr show', desc: 'Show network interfaces' },
+        { cmd: 'netstat -tuln', desc: 'List listening ports' },
+        { cmd: 'ss -tuln', desc: 'Modern netstat alternative' },
+        { cmd: 'curl URL', desc: 'Make HTTP requests' },
+        { cmd: 'wget URL', desc: 'Download files from web' },
+        { cmd: 'ssh user@host', desc: 'Secure remote login' }
+    ]},
+    { group: 'Text Processing', cmds: [
+        { cmd: 'grep -r "pattern" .', desc: 'Search files recursively' },
+        { cmd: 'awk \'{print $1}\' file', desc: 'Extract columns from text' },
+        { cmd: 'sed -i \'s/old/new/g\' file', desc: 'Find and replace in file' },
+        { cmd: 'sort file | uniq', desc: 'Sort and remove duplicates' },
+        { cmd: 'wc -l file', desc: 'Count lines in file' },
+        { cmd: 'cat file | grep x | sort', desc: 'Chain commands with pipes' }
+    ]},
+    { group: 'Package Management', cmds: [
+        { cmd: 'apt update', desc: 'Update package lists (Debian/Kali)' },
+        { cmd: 'apt install package', desc: 'Install a package' },
+        { cmd: 'apt remove package', desc: 'Remove a package' },
+        { cmd: 'dpkg -i file.deb', desc: 'Install .deb package manually' },
+        { cmd: 'pip install package', desc: 'Install Python package' },
+        { cmd: 'snap install package', desc: 'Install snap package' }
+    ]}
+];
+
+const ethicsData = [
+    { title: 'Authorization Is Everything', content: '<p>Never test any system without <strong>explicit written permission</strong>. Unauthorized access is a crime in virtually every country, regardless of your intentions.</p><div class="warning-box"><div class="warning-title">Critical Rule</div><p>"But I was just testing" is NOT a legal defense. Without authorization, penetration testing is hacking - and hacking is illegal.</p></div><ul><li>Get a <strong>signed contract</strong> or scope document before touching any system</li><li>Verify the person granting permission has <strong>authority</strong> to do so</li><li>Document all permissions and keep records</li></ul>' },
+    { title: 'Scope & Rules of Engagement', content: '<p>Define clear boundaries before any testing begins:</p><ul><li><strong>In-scope systems:</strong> Specific IPs, domains, and applications you may test</li><li><strong>Out-of-scope systems:</strong> Systems you must NOT touch (e.g., production databases, third-party services)</li><li><strong>Testing windows:</strong> When testing is permitted (often after business hours)</li><li><strong>Prohibited techniques:</strong> Methods that could cause denial of service or data loss</li><li><strong>Emergency contacts:</strong> Who to call if something goes wrong</li></ul>' },
+    { title: 'Responsible Disclosure', content: '<p>When you find a vulnerability, report it properly:</p><ol><li><strong>Document everything:</strong> Steps to reproduce, affected systems, potential impact</li><li><strong>Contact the vendor:</strong> Use their security contact or bug bounty program</li><li><strong>Allow reasonable time:</strong> Give them 90 days to fix before public disclosure</li><li><strong>Coordinate publication:</strong> Work with them on a disclosure timeline</li><li><strong>Never exploit for personal gain:</strong> Don\'t steal data, install backdoors, or profit from vulnerabilities</li></ol><div class="info-box"><div class="info-title">Best Practice</div><p>Follow ISO/IEC 29147 (vulnerability disclosure) and ISO/IEC 30111 (vulnerability handling) guidelines.</p></div>' },
+    { title: 'Key Laws to Know', content: '<p>Understanding legal frameworks protects you from liability:</p><ul><li><strong>CFAA (US):</strong> Computer Fraud and Abuse Act - Criminalizes unauthorized access to computer systems</li><li><strong>Computer Misuse Act (UK):</strong> Makes it illegal to access computers without authorization</li><li><strong>GDPR (EU):</strong> Strict data protection regulations affecting how you handle found data</li><li><strong>State/Country laws:</strong> Additional local laws may apply - always research your jurisdiction</li></ul><div class="warning-box"><div class="warning-title">Remember</div><p>Even within a bug bounty program, going out of scope or exceeding authorized testing can result in legal action.</p></div>' },
+    { title: 'Professional Conduct', content: '<ul><li><strong>Confidentiality:</strong> Never share found vulnerabilities with unauthorized parties</li><li><strong>Integrity:</strong> Don\'t modify data, create accounts, or plant backdoors during testing</li><li><strong>Availability:</strong> Avoid actions that could cause service disruption</li><li><strong>Report writing:</strong> Document findings professionally with evidence and remediation steps</li><li><strong>Continuous learning:</strong> Stay updated on legal changes and ethical standards</li><li><strong>Mentorship:</strong> Help newcomers understand ethical boundaries</li></ul>' }
+];
+
+const quizData = [
+    { q: 'What does OSI stand for in networking?', options: ['Open System Interconnection', 'Open Source Integration', 'Operating System Interface', 'Online Security Infrastructure'], answer: 0, explanation: 'The OSI (Open System Interconnection) model defines 7 layers of network communication from physical to application.' },
+    { q: 'Which port number is used by HTTPS?', options: ['80', '21', '443', '8080'], answer: 2, explanation: 'HTTPS uses port 443 for encrypted web traffic. Port 80 is for unencrypted HTTP.' },
+    { q: 'What is the primary purpose of a firewall?', options: ['Encrypt data at rest', 'Monitor and filter network traffic', 'Store passwords securely', 'Compress files for transfer'], answer: 1, explanation: 'A firewall monitors and filters incoming and outgoing network traffic based on predetermined security rules.' },
+    { q: 'Which tool is commonly used for network scanning and port discovery?', options: ['Wireshark', 'Nmap', 'Metasploit', 'John the Ripper'], answer: 1, explanation: 'Nmap (Network Mapper) is the industry standard for network discovery and security auditing.' },
+    { q: 'What does SQL Injection target?', options: ['Network routers', 'Database queries', 'Email servers', 'DNS records'], answer: 1, explanation: 'SQL Injection exploits vulnerabilities in database-driven applications by inserting malicious SQL code into queries.' },
+    { q: 'What is a Zero-Day vulnerability?', options: ['A bug found after 30 days', 'A vulnerability unknown to the vendor with no patch', 'A vulnerability in zero-trust systems', 'A flaw that only works on day 0'], answer: 1, explanation: 'A zero-day is a vulnerability unknown to the vendor, meaning there is no patch available when it is exploited.' },
+    { q: 'Which of these is an example of social engineering?', options: ['Buffer overflow attack', 'Phishing email', 'SQL injection', 'Port scanning'], answer: 1, explanation: 'Phishing is social engineering - manipulating people into revealing sensitive information through deceptive emails.' },
+    { q: 'What does the CIA triad stand for?', options: ['Control, Identification, Authorization', 'Confidentiality, Integrity, Availability', 'Central, Independent, Access', 'Configuration, Inspection, Audit'], answer: 1, explanation: 'The CIA triad is the foundation of information security: Confidentiality, Integrity, and Availability.' },
+    { q: 'What is the purpose of a VPN?', options: ['Encrypt web traffic only', 'Create an encrypted tunnel for secure communication', 'Scan for vulnerabilities', 'Block all network traffic'], answer: 1, explanation: 'A VPN creates an encrypted tunnel between your device and a remote server, protecting data in transit.' },
+    { q: 'Which command in Linux is used to change file permissions?', options: ['chown', 'chmod', 'chgrp', 'umask'], answer: 1, explanation: 'chmod (change mode) modifies file permissions. chown changes ownership, chgrp changes group.' },
+    { q: 'What is reconnaissance in ethical hacking?', options: ['Exploiting a vulnerability', 'Gathering information about a target', 'Writing an exploit', 'Removing malware'], answer: 1, explanation: 'Reconnaissance is the information-gathering phase where the hacker collects data about the target before any attack.' },
+    { q: 'What does XSS stand for?', options: ['Cross-Site Scripting', 'XML Security Standard', 'Extended System Scan', 'Cross-Server Syntax'], answer: 0, explanation: 'XSS (Cross-Site Scripting) injects malicious scripts into web pages viewed by other users.' },
+    { q: 'Which type of attack uses encrypted passwords to gain unauthorized access?', options: ['Phishing', 'Brute Force', 'Man-in-the-Middle', 'DNS Spoofing'], answer: 1, explanation: 'Brute force systematically tries all password combinations until the correct one is found.' },
+    { q: 'What should you ALWAYS do before testing a system?', options: ['Install antivirus', 'Get written authorization', 'Enable firewall', 'Create a backup'], answer: 1, explanation: 'Written authorization is mandatory before any penetration testing. Without it, testing is illegal.' },
+    { q: 'What is Metasploit primarily used for?', options: ['Network monitoring', 'Exploitation framework', 'Password recovery', 'File encryption'], answer: 1, explanation: 'Metasploit is the world\'s most used penetration testing framework for developing and executing exploit code.' }
+];
+
+const cveData = [
+    { id: 'CVE-2017-0144', title: 'EternalBlue (MS17-010)', desc: 'SMBv1 remote code execution vulnerability exploited by WannaCry and NotPetya ransomware. Affects unpatched Windows systems.', severity: 'critical', year: 2017, affected: 'Windows XP, 7, 8, Server 2003/2008/2012' },
+    { id: 'CVE-2014-0160', title: 'Heartbleed', desc: 'OpenSSL vulnerability allowing attackers to read memory of servers, potentially exposing private keys and user data.', severity: 'critical', year: 2014, affected: 'OpenSSL 1.0.1 - 1.0.1f' },
+    { id: 'CVE-2014-6271', title: 'Shellshock', desc: 'Bash shell vulnerability allowing remote code execution via specially crafted environment variables.', severity: 'critical', year: 2014, affected: 'GNU Bash 1.14 - 4.3' },
+    { id: 'CVE-2021-44228', title: 'Log4Shell', desc: 'Apache Log4j2 remote code execution via JNDI lookup in logged messages. One of the most severe vulnerabilities ever discovered.', severity: 'critical', year: 2021, affected: 'Apache Log4j 2.0 - 2.14.1' },
+    { id: 'CVE-2020-1472', title: 'Zerologon', desc: 'Netlogon elevation of privilege allowing attackers to authenticate as any user and reset domain controller computer accounts.', severity: 'critical', year: 2020, affected: 'Windows Server 2008 - 2019' },
+    { id: 'CVE-2021-26855', title: 'ProxyLogon', desc: 'Microsoft Exchange Server SSRF vulnerability chained with RCE. Used in mass exploitation of Exchange servers worldwide.', severity: 'critical', year: 2021, affected: 'Exchange Server 2013, 2016, 2019' },
+    { id: 'CVE-2021-34527', title: 'PrintNightmare', desc: 'Windows Print Spooler remote code execution allowing full system control via malicious print drivers.', severity: 'critical', year: 2021, affected: 'Windows 7 - 11, Server 2008 - 2019' },
+    { id: 'CVE-2022-22965', title: 'Spring4Shell', desc: 'Spring Framework RCE via data binding on JDK 9+. Allows attackers to upload and execute malicious JSP files.', severity: 'critical', year: 2022, affected: 'Spring Framework 5.3.0 - 5.3.17' },
+    { id: 'CVE-2023-34362', title: 'MOVEit Transfer', desc: 'SQL injection vulnerability in Progress MOVEit Transfer exploited to steal data from hundreds of organizations.', severity: 'critical', year: 2023, affected: 'MOVEit Transfer 2021.0 - 2023.0' },
+    { id: 'CVE-2019-0708', title: 'BlueKeep', desc: 'RDP remote code execution vulnerability allowing wormable attacks without authentication on unpatched systems.', severity: 'critical', year: 2019, affected: 'Windows 7, Server 2008, XP' },
+    { id: 'CVE-2020-0688', title: 'Exchange RCE', desc: 'Microsoft Exchange Server validation vulnerability allowing authenticated RCE with fixed encryption keys.', severity: 'critical', year: 2020, affected: 'Exchange Server 2010 - 2019' },
+    { id: 'CVE-2016-5195', title: 'Dirty COW', desc: 'Linux kernel privilege escalation exploiting copy-on-write race condition. Affects nearly all Linux distributions.', severity: 'high', year: 2016, affected: 'Linux kernel 2.6 - 4.8' }
+];
+
+let quizState = { current: 0, score: 0, answered: false, selected: -1 };
+
+function renderLearnTab(tabName) {
+    const container = document.getElementById('learnContent');
+    if (!container) return;
+
+    switch (tabName) {
+        case 'glossary': renderGlossary(container); break;
+        case 'paths': renderPaths(container); break;
+        case 'cheatsheets': renderCheatSheets(container); break;
+        case 'certs': renderCerts(container); break;
+        case 'ctf': renderCTF(container); break;
+        case 'homelab': renderHomeLab(container); break;
+        case 'vulnapps': renderVulnApps(container); break;
+        case 'networking': renderNetworking(container); break;
+        case 'linux': renderLinux(container); break;
+        case 'ethics': renderEthics(container); break;
+        case 'quiz': renderQuiz(container); break;
+        case 'cve': renderCVE(container); break;
+        default: renderGlossary(container);
+    }
+}
+
+function renderGlossary(container) {
+    let html = '<div class="learn-section-title">Cybersecurity Glossary</div>';
+    html += '<input type="text" class="learn-search" id="glossarySearch" placeholder="Search terms...">';
+    html += '<div class="glossary-grid" id="glossaryGrid">';
+    glossaryData.forEach(function(item) {
+        html += '<div class="glossary-item" data-term="' + item.term.toLowerCase() + ' ' + item.def.toLowerCase() + '">';
+        html += '<div class="glossary-term">' + item.term + '</div>';
+        html += '<div class="glossary-def">' + item.def + '</div>';
+        html += '<span class="glossary-category">' + item.category + '</span>';
+        html += '</div>';
+    });
+    html += '</div>';
+    container.innerHTML = html;
+
+    const search = document.getElementById('glossarySearch');
+    if (search) {
+        search.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            document.querySelectorAll('.glossary-item').forEach(function(item) {
+                const match = item.dataset.term.indexOf(query) !== -1;
+                item.style.display = match ? '' : 'none';
+            });
+        });
+    }
+}
+
+function renderPaths(container) {
+    let html = '<div class="learn-section-title">Learning Paths</div>';
+    pathsData.forEach(function(path) {
+        html += '<div class="path-card">';
+        html += '<div class="path-header"><span class="path-badge ' + path.level + '">' + path.level + '</span>';
+        html += '<div><div class="path-title">' + path.title + '</div><div class="path-duration">' + path.duration + '</div></div></div>';
+        html += '<ol class="path-steps">';
+        path.steps.forEach(function(step, i) {
+            html += '<li data-step="' + (i + 1) + '">' + step + '</li>';
+        });
+        html += '</ol></div>';
+    });
+    container.innerHTML = html;
+}
+
+function renderCheatSheets(container) {
+    let html = '<div class="learn-section-title">Command Cheat Sheets</div>';
+    html += '<div class="cheat-grid">';
+    cheatData.forEach(function(sheet) {
+        html += '<div class="cheat-card"><div class="cheat-header">' + sheet.name + '</div><div class="cheat-body">';
+        sheet.cmds.forEach(function(c) {
+            html += '<div class="cheat-cmd"><code>' + c.cmd + '</code><span>' + c.desc + '</span></div>';
+        });
+        html += '</div></div>';
+    });
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+function renderCerts(container) {
+    let html = '<div class="learn-section-title">Certification Guide</div>';
+    certsData.forEach(function(cert) {
+        html += '<div class="cert-card"><div>';
+        html += '<div class="cert-name">' + cert.name + '</div>';
+        html += '<div class="cert-provider">' + cert.provider + '</div>';
+        html += '<div class="cert-desc">' + cert.desc + '</div>';
+        html += '<div class="cert-meta"><span class="cert-meta-item"><strong>Study:</strong> ' + cert.duration + '</span>';
+        html += '<span class="cert-meta-item"><strong>Format:</strong> ' + cert.questions + '</span></div>';
+        html += '</div><div class="cert-level">';
+        html += '<span class="cert-difficulty ' + cert.difficulty + '">' + cert.difficulty + '</span>';
+        html += '<span class="cert-price">' + cert.price + '</span>';
+        html += '</div></div>';
+    });
+    container.innerHTML = html;
+}
+
+function renderCTF(container) {
+    let html = '<div class="learn-section-title">CTF & Practice Platforms</div><div class="link-grid">';
+    ctfData.forEach(function(site) {
+        html += '<a class="link-card" href="' + site.url + '" target="_blank" rel="noopener">';
+        html += '<div class="link-card-icon">' + site.icon + '</div>';
+        html += '<div class="link-card-title">' + site.name + '</div>';
+        html += '<div class="link-card-desc">' + site.desc + '</div>';
+        html += '<div class="link-card-tags">';
+        site.tags.forEach(function(tag) { html += '<span class="link-tag">' + tag + '</span>'; });
+        html += '</div><div class="link-card-visit">Visit Platform →</div></a>';
+    });
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+function renderHomeLab(container) {
+    let html = '<div class="learn-section-title">Home Lab Setup Guide</div>';
+    html += '<div class="warning-box"><div class="warning-title">Safety First</div><p>Always keep vulnerable VMs on an isolated network (Host-Only Adapter). NEVER connect them to your production network or the internet.</p></div>';
+    homelabData.forEach(function(step) {
+        html += '<div class="guide-block"><h3>' + step.title + '</h3>' + step.content + '</div>';
+    });
+    container.innerHTML = html;
+}
+
+function renderVulnApps(container) {
+    let html = '<div class="learn-section-title">Vulnerable Web Applications</div><div class="link-grid">';
+    vulnAppsData.forEach(function(app) {
+        html += '<a class="link-card" href="' + app.url + '" target="_blank" rel="noopener">';
+        html += '<div class="link-card-icon">' + app.icon + '</div>';
+        html += '<div class="link-card-title">' + app.name + '</div>';
+        html += '<div class="link-card-desc">' + app.desc + '</div>';
+        html += '<div class="link-card-tags">';
+        app.tags.forEach(function(tag) { html += '<span class="link-tag">' + tag + '</span>'; });
+        html += '</div><div class="link-card-visit">Get It →</div></a>';
+    });
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+function renderNetworking(container) {
+    let html = '<div class="learn-section-title">Networking Fundamentals</div>';
+
+    html += '<div class="guide-block"><h3>OSI Model - 7 Layers</h3>';
+    html += '<table class="learn-table"><tr><th>Layer</th><th>Protocols</th><th>Description</th></tr>';
+    networkingData.osi.forEach(function(l) {
+        html += '<tr><td>' + l.layer + '</td><td>' + l.proto + '</td><td>' + l.desc + '</td></tr>';
+    });
+    html += '</table></div>';
+
+    html += '<div class="guide-block"><h3>Common Ports & Services</h3>';
+    html += '<table class="learn-table"><tr><th>Port</th><th>Service</th><th>Description</th></tr>';
+    networkingData.ports.forEach(function(p) {
+        html += '<tr><td>' + p.port + '</td><td>' + p.service + '</td><td>' + p.desc + '</td></tr>';
+    });
+    html += '</table></div>';
+
+    html += '<div class="guide-block"><h3>Subnetting Basics</h3>' + networkingData.subnetting + '</div>';
+    html += '<div class="guide-block"><h3>TCP vs UDP</h3>' + networkingData.tcpUdp + '</div>';
+
+    container.innerHTML = html;
+}
+
+function renderLinux(container) {
+    let html = '<div class="learn-section-title">Linux Essentials for Hackers</div>';
+    linuxData.forEach(function(group) {
+        html += '<div class="cmd-group"><div class="cmd-group-header">' + group.group + '</div><div class="cmd-group-body">';
+        group.cmds.forEach(function(c) {
+            html += '<div class="cmd-row"><code>' + c.cmd + '</code><span>' + c.desc + '</span></div>';
+        });
+        html += '</div></div>';
+    });
+    container.innerHTML = html;
+}
+
+function renderEthics(container) {
+    let html = '<div class="learn-section-title">Ethics & Legal</div>';
+    ethicsData.forEach(function(section) {
+        html += '<div class="guide-block"><h3>' + section.title + '</h3>' + section.content + '</div>';
+    });
+    container.innerHTML = html;
+}
+
+function renderQuiz(container) {
+    quizState = { current: 0, score: 0, answered: false, selected: -1 };
+    container.innerHTML = '<div class="learn-section-title">Security Knowledge Quiz</div><div class="quiz-container" id="quizContainer"></div>';
+    renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+    const container = document.getElementById('quizContainer');
+    if (!container) return;
+
+    if (quizState.current >= quizData.length) {
+        renderQuizResult(container);
+        return;
+    }
+
+    const q = quizData[quizState.current];
+    quizState.answered = false;
+    quizState.selected = -1;
+
+    let html = '<div class="quiz-progress">';
+    html += '<span>Question ' + (quizState.current + 1) + ' / ' + quizData.length + '</span>';
+    html += '<span class="quiz-score">Score: ' + quizState.score + '</span>';
+    html += '</div>';
+
+    html += '<div class="quiz-question">';
+    html += '<span class="quiz-question-num">Question ' + (quizState.current + 1) + '</span>';
+    html += '<div class="quiz-question-text">' + q.q + '</div>';
+    html += '<div class="quiz-options">';
+    q.options.forEach(function(opt, i) {
+        html += '<button class="quiz-option" data-index="' + i + '">' + opt + '</button>';
+    });
+    html += '</div>';
+    html += '<div class="quiz-explanation" id="quizExplanation">' + q.explanation + '</div>';
+    html += '<div class="quiz-actions"><button class="quiz-btn" id="quizNext" disabled>Next Question →</button></div>';
+    html += '</div>';
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('.quiz-option').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            quizState.selected = parseInt(this.dataset.index);
+
+            const correct = q.answer;
+            container.querySelectorAll('.quiz-option').forEach(function(b, i) {
+                b.disabled = true;
+                if (i === correct) b.classList.add('correct');
+                else if (i === quizState.selected) b.classList.add('wrong');
+            });
+
+            if (quizState.selected === correct) {
+                quizState.score++;
+                const scoreEl = container.querySelector('.quiz-score');
+                if (scoreEl) scoreEl.textContent = 'Score: ' + quizState.score;
+            }
+
+            const explanation = document.getElementById('quizExplanation');
+            if (explanation) explanation.classList.add('show');
+
+            const nextBtn = document.getElementById('quizNext');
+            if (nextBtn) {
+                nextBtn.disabled = false;
+                nextBtn.textContent = (quizState.current === quizData.length - 1) ? 'See Results' : 'Next Question →';
+                nextBtn.addEventListener('click', function() {
+                    quizState.current++;
+                    renderQuizQuestion();
+                });
+            }
+        });
+    });
+}
+
+function renderQuizResult(container) {
+    const total = quizData.length;
+    const score = quizState.score;
+    const pct = Math.round((score / total) * 100);
+
+    let msg = '';
+    if (pct >= 90) msg = 'Outstanding! You have excellent security knowledge.';
+    else if (pct >= 70) msg = 'Good job! Solid understanding with room to grow.';
+    else if (pct >= 50) msg = 'Not bad! Review the Learning Paths to improve.';
+    else msg = 'Keep studying! Start with the Beginner Learning Path.';
+
+    let html = '<div class="quiz-result">';
+    html += '<h3>Quiz Complete</h3>';
+    html += '<div class="quiz-result-score">' + score + ' / ' + total + '</div>';
+    html += '<div class="quiz-result-msg">' + msg + ' (' + pct + '%)</div>';
+    html += '<button class="quiz-btn" id="quizRestart">Restart Quiz</button>';
+    html += '</div>';
+
+    container.innerHTML = html;
+
+    const restartBtn = document.getElementById('quizRestart');
+    if (restartBtn) {
+        restartBtn.addEventListener('click', function() {
+            renderQuiz(container);
+        });
+    }
+}
+
+function renderCVE(container) {
+    let html = '<div class="learn-section-title">Notable CVE Database</div>';
+    html += '<div class="cve-grid">';
+    cveData.forEach(function(cve) {
+        html += '<div class="cve-card">';
+        html += '<div class="cve-id">' + cve.id + '</div>';
+        html += '<div class="cve-title">' + cve.title + '</div>';
+        html += '<div class="cve-desc">' + cve.desc + '</div>';
+        html += '<div class="cve-meta"><span class="cve-severity ' + cve.severity + '">' + cve.severity + '</span>';
+        html += '<span class="cve-year">' + cve.year + '</span></div>';
+        html += '<div class="cve-affected"><strong>Affected:</strong> ' + cve.affected + '</div>';
+        html += '</div>';
+    });
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+// ============================================
 // MATRIX RAIN BACKGROUND
 // ============================================
 
@@ -1518,8 +2157,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 const sec = document.getElementById(section);
                 if (sec) sec.classList.add('active');
 
-                if (section !== 'dashboard') {
+                if (section !== 'dashboard' && section !== 'learning') {
                     renderTools(section);
+                }
+                if (section === 'learning') {
+                    renderLearnTab('glossary');
                 }
             });
         });
@@ -1548,6 +2190,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const newsNextBtn = document.getElementById('newsNext');
         if (newsNextBtn) newsNextBtn.addEventListener('click', function() {
             navigateNews('next');
+        });
+
+        document.querySelectorAll('.learn-tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.learn-tab').forEach(function(t) { t.classList.remove('active'); });
+                tab.classList.add('active');
+                renderLearnTab(tab.dataset.learn);
+            });
         });
 
         document.querySelectorAll('.install-tab').forEach(function(tab) {
