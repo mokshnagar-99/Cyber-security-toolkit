@@ -787,9 +787,18 @@ function executeToolSimulation(toolName) {
 function renderTools(category) {
     const gridId = `${category}Tools`;
     const grid = document.getElementById(gridId);
+    if (!grid) {
+        console.error('Grid not found:', gridId);
+        return;
+    }
     grid.innerHTML = '';
 
     const tools = toolsData[category];
+    if (!tools || tools.length === 0) {
+        grid.innerHTML = '<div style="color:#666; padding:20px;">No tools in this category</div>';
+        return;
+    }
+
     tools.forEach(tool => {
         const card = document.createElement('div');
         card.className = 'tool-card';
@@ -814,7 +823,6 @@ function renderTools(category) {
         });
     });
 
-    // Click card body: open docs if available, otherwise open website
     grid.querySelectorAll('.tool-card').forEach(card => {
         card.addEventListener('click', (e) => {
             if (e.target.classList.contains('exec-btn')) return;
@@ -832,6 +840,10 @@ function renderTools(category) {
 
 function renderDashboard() {
     const grid = document.getElementById('dashboardTools');
+    if (!grid) {
+        console.error('Dashboard tools grid not found');
+        return;
+    }
     grid.innerHTML = '';
 
     const allTools = [];
@@ -904,9 +916,15 @@ function startUptime() {
     }, 1000);
 }
 
+// Global error handler
+window.addEventListener('error', (e) => {
+    console.error('Global JS error:', e.error);
+});
+
 // ============================================
 // KEYBOARD SHORTCUTS
 // ============================================
+
 
 document.addEventListener('keydown', (e) => {
     if ((e.key === '`' || (e.ctrlKey && e.key === 'k')) && !e.shiftKey) {
