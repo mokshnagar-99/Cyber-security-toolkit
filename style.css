@@ -934,20 +934,7 @@ footer {
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .sidebar {
-        display: none;
-    }
-    .main-content {
-        padding: 20px;
-    }
-    .header {
-        padding: 15px 20px;
-    }
-    .container {
-        gap: 15px;
-    }
-}
+/* Full mobile layout overrides are defined at the end of this file so they win the cascade */
 
 /* ===== TOOL DOCUMENTATION MODAL ===== */
 .modal-overlay {
@@ -2275,4 +2262,608 @@ footer {
 
 .cve-affected strong {
     color: #888;
+}
+
+/* ============================================
+   MOBILE / TABLET RESPONSIVE LAYOUT
+   (placed at end so it overrides all rules above)
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .dashboard-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    html, body {
+        overflow-x: hidden;
+    }
+
+    /* ---- Terminal shell ---- */
+    .terminal {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    /* ---- Header ---- */
+    .header {
+        padding: 10px 14px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+    .brand {
+        gap: 5px;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+    .acronym {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+    .divider {
+        font-size: 13px;
+    }
+    .title {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+    .version {
+        font-size: 8px;
+        padding: 1px 4px;
+        margin-left: 3px;
+    }
+
+    /* ---- Layout stacks vertically ---- */
+    .container {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* ---- Sidebar becomes a horizontal scrollable nav bar ---- */
+    .sidebar {
+        display: block;
+        width: 100%;
+        position: static;
+        align-self: auto;
+        padding: 8px 10px;
+        border-right: none;
+        border-bottom: 1px solid #2a2a3a;
+        flex-shrink: 0;
+    }
+    .sidebar nav ul {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+    }
+    .sidebar nav ul::-webkit-scrollbar {
+        display: none;
+    }
+    .sidebar nav ul li {
+        margin-bottom: 0;
+        flex: 0 0 auto;
+    }
+    .nav-link {
+        white-space: nowrap;
+        padding: 8px 12px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        border-radius: 4px;
+    }
+    .nav-link .nav-icon {
+        margin-right: 4px;
+    }
+    .sidebar-footer {
+        display: none;
+    }
+
+    /* ---- Main content ---- */
+    .main-content {
+        padding: 12px;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    /* ---- Panels ---- */
+    .panel {
+        margin-bottom: 14px;
+        border-radius: 8px;
+    }
+    .panel-header {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .panel-header h2 {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+    .category-tag {
+        font-size: 8px;
+        letter-spacing: 1px;
+        padding: 2px 6px;
+    }
+
+    /* ---- Stats ---- */
+    .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px;
+    }
+    .stat-card {
+        padding: 12px 6px;
+        align-items: center;
+        text-align: center;
+    }
+    .stat-number {
+        font-size: 20px;
+    }
+    .stat-label {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    /* ---- Dashboard row ---- */
+    .dashboard-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 0 12px 12px;
+    }
+    .featured-tools,
+    .news-feed {
+        padding: 14px;
+        min-width: 0;
+    }
+    .featured-tools h3,
+    .news-feed h3 {
+        font-size: 12px;
+        letter-spacing: 1px;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+    }
+
+    /* ---- Tool grids: single column, no horizontal overflow ---- */
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px;
+    }
+    .tool-card {
+        padding: 16px;
+        min-width: 0;
+    }
+    .tool-card:hover {
+        transform: none;
+    }
+    .tool-card h3 {
+        font-size: 14px;
+    }
+    .tool-card p {
+        font-size: 11px;
+    }
+
+    /* ---- News ---- */
+    .news-header {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+    .news-header h3 {
+        font-size: 11px;
+        letter-spacing: 1px;
+        gap: 6px;
+    }
+    .news-counter {
+        font-size: 10px;
+        padding: 2px 6px;
+    }
+    .news-ticker-container {
+        padding: 14px;
+        min-height: 120px;
+    }
+    .news-item {
+        padding: 8px 0;
+    }
+    .news-title {
+        font-size: 12px;
+    }
+    .news-meta {
+        font-size: 9px;
+    }
+    .news-nav {
+        gap: 6px;
+        margin-top: 10px;
+    }
+    .news-nav-btn {
+        padding: 6px 10px;
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+    .news-timestamp {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    /* ---- Learning Hub ---- */
+    .learn-tabs {
+        padding: 10px 12px 0;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .learn-tabs::-webkit-scrollbar {
+        display: none;
+    }
+    .learn-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 6px 10px;
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+    .learn-content {
+        padding: 14px 12px;
+    }
+    .learn-section-title {
+        font-size: 14px;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+    }
+    .learn-search {
+        padding: 10px 12px;
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    /* Learning grids -> single column */
+    .glossary-grid,
+    .cheat-grid,
+    .link-grid,
+    .cve-grid,
+    .cmd-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .glossary-item {
+        padding: 12px;
+    }
+    .glossary-item:hover {
+        transform: none;
+    }
+    .glossary-term {
+        font-size: 12px;
+    }
+    .glossary-def {
+        font-size: 11px;
+    }
+
+    /* Paths */
+    .path-card {
+        padding: 16px;
+    }
+    .path-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .path-badge {
+        font-size: 10px;
+        padding: 4px 10px;
+    }
+    .path-title {
+        font-size: 14px;
+    }
+    .path-steps li {
+        padding: 8px 0 8px 30px;
+        font-size: 12px;
+    }
+    .path-steps li::before {
+        width: 18px;
+        height: 18px;
+        font-size: 9px;
+        left: -10px;
+        top: 8px;
+    }
+
+    /* Cheat sheets */
+    .cheat-cmd {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+    .cheat-cmd code {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 11px;
+    }
+    .cheat-cmd span {
+        text-align: left;
+        font-size: 10px;
+    }
+
+    /* Certifications */
+    .cert-card {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 10px;
+    }
+    .cert-level {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+    .cert-name {
+        font-size: 14px;
+    }
+    .cert-desc {
+        font-size: 12px;
+    }
+    .cert-meta {
+        gap: 8px;
+    }
+
+    /* Links / CTF */
+    .link-card {
+        padding: 16px;
+    }
+    .link-card:hover {
+        transform: none;
+    }
+    .link-card-title {
+        font-size: 13px;
+    }
+    .link-card-desc {
+        font-size: 11px;
+    }
+
+    /* Guides, home lab, ethics */
+    .guide-block {
+        padding: 16px;
+    }
+    .guide-block h3 {
+        font-size: 12px;
+    }
+    .guide-block p,
+    .guide-block ol,
+    .guide-block ul {
+        font-size: 12px;
+    }
+    .warning-box,
+    .info-box {
+        padding: 12px 14px;
+    }
+    .warning-box p,
+    .info-box p {
+        font-size: 12px;
+    }
+
+    /* Linux command groups */
+    .cmd-group-header {
+        font-size: 11px;
+        padding: 10px 12px;
+    }
+    .cmd-group-body {
+        padding: 8px 12px;
+    }
+    .cmd-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 8px 0;
+    }
+    .cmd-row code {
+        min-width: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 11px;
+        padding: 2px 6px;
+    }
+    .cmd-row span {
+        text-align: left;
+        font-size: 11px;
+    }
+
+    /* Tables */
+    .learn-table {
+        font-size: 11px;
+        display: block;
+        overflow-x: auto;
+        white-space: normal;
+    }
+    .learn-table th,
+    .learn-table td {
+        padding: 6px 8px;
+    }
+
+    /* Quiz */
+    .quiz-progress {
+        padding: 10px 12px;
+        margin-bottom: 14px;
+    }
+    .quiz-progress span {
+        font-size: 10px;
+    }
+    .quiz-question {
+        padding: 16px;
+        margin-bottom: 14px;
+    }
+    .quiz-question-text {
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+    .quiz-option {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+    .quiz-btn {
+        padding: 8px 16px;
+        font-size: 11px;
+        width: 100%;
+    }
+    .quiz-actions {
+        margin-top: 14px;
+    }
+    .quiz-result {
+        padding: 24px 16px;
+    }
+    .quiz-result h3 {
+        font-size: 16px;
+    }
+    .quiz-result-score {
+        font-size: 36px;
+    }
+    .quiz-result-msg {
+        font-size: 12px;
+    }
+
+    /* CVE */
+    .cve-card {
+        padding: 14px;
+    }
+    .cve-id {
+        font-size: 13px;
+    }
+    .cve-title {
+        font-size: 12px;
+    }
+    .cve-desc {
+        font-size: 11px;
+    }
+
+    /* ---- Tool modal ---- */
+    .modal-container {
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+        min-height: 100%;
+    }
+    .modal-header {
+        padding: 12px 14px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .modal-header h1 {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+    .modal-badge {
+        font-size: 8px;
+        padding: 2px 8px;
+    }
+    .modal-close {
+        font-size: 20px;
+    }
+    .modal-body {
+        padding: 14px;
+    }
+    .modal-section h2 {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+    .modal-section p {
+        font-size: 12px;
+    }
+    .install-tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    .install-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+    .protocol-list li {
+        padding-left: 32px;
+        font-size: 12px;
+    }
+    .protocol-list li::before {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+    .modal-action-bar {
+        flex-wrap: wrap;
+        padding: 12px;
+        gap: 8px;
+    }
+    .btn-exec,
+    .btn-link,
+    .btn-web {
+        padding: 10px 16px;
+        font-size: 11px;
+        width: 100%;
+    }
+    .output-box {
+        font-size: 10px;
+        padding: 14px;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+        padding: 12px;
+        font-size: 9px;
+    }
+
+    /* ---- Terminal overlay ---- */
+    .terminal-body {
+        padding: 14px;
+        font-size: 12px;
+    }
+    .terminal-input {
+        padding: 10px 14px;
+    }
+    .terminal-header {
+        padding: 10px 14px;
+    }
+}
+
+/* Small phones (<=420px) */
+@media (max-width: 420px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        padding: 10px;
+    }
+    .stat-card {
+        padding: 10px 4px;
+    }
+    .stat-number {
+        font-size: 18px;
+    }
+    .stat-label {
+        font-size: 7px;
+    }
+    .header {
+        padding: 8px 10px;
+    }
+    .acronym {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+    .title {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+    .main-content {
+        padding: 10px;
+    }
+    .tools-grid {
+        padding: 10px;
+        gap: 10px;
+    }
+    .news-nav-btn {
+        padding: 5px 8px;
+        font-size: 8px;
+    }
 }
